@@ -19,12 +19,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       return;
     }
     setState(() => _placing = true);
-    await Future.delayed(const Duration(seconds: 1)); // simulate order creation
+    await Future.delayed(const Duration(seconds: 1)); 
     setState(() => _placing = false);
-    // For the mock app we will generate a fake order id and navigate to tracking
+    
     final fakeId = 'order_${DateTime.now().millisecondsSinceEpoch}';
     if (mounted) {
-      // In real app: write order to DB and then pass real id
+      
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => OrderTrackingScreen(orderId: fakeId)));
     }
   }

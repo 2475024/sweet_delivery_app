@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "625533123567",
+    "project_id": "sweet-delivery-9b82a",
+    "storage_bucket": "sweet-delivery-9b82a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:625533123567:android:3d3dd78c52a2afc8b9d41a",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqgSyjU5kv5sY3912NpRg-xnvP-6Y60Zs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

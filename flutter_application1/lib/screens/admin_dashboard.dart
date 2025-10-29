@@ -8,7 +8,6 @@ class AdminDashboard extends StatefulWidget {
 }
 
 class _AdminDashboardState extends State<AdminDashboard> {
-  // Mock orders
   List<Map<String, dynamic>> orders = [
     {'id': 'order_1', 'user': 'User A', 'status': 'preparing'},
     {'id': 'order_2', 'user': 'User B', 'status': 'on the way'},
@@ -16,7 +15,9 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
   void _changeStatus(int idx, String status) {
     setState(() => orders[idx]['status'] = status);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Order ${orders[idx]['id']} -> $status')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Order ${orders[idx]['id']} -> $status')),
+    );
   }
 
   @override
@@ -35,9 +36,18 @@ class _AdminDashboardState extends State<AdminDashboard> {
               trailing: DropdownButton<String>(
                 value: o['status'],
                 items: const [
-                  DropdownMenuItem(value: 'preparing', child: Text('Preparing')),
-                  DropdownMenuItem(value: 'on the way', child: Text('On the way')),
-                  DropdownMenuItem(value: 'delivered', child: Text('Delivered')),
+                  DropdownMenuItem(
+                    value: 'preparing',
+                    child: Text('Preparing'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'on the way',
+                    child: Text('On the way'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'delivered',
+                    child: Text('Delivered'),
+                  ),
                 ],
                 onChanged: (val) {
                   if (val != null) _changeStatus(i, val);

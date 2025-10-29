@@ -23,19 +23,30 @@ class CartScreen extends StatelessWidget {
                     itemBuilder: (ctx, i) {
                       final it = items[i];
                       return ListTile(
-                        leading: Image.network(it.product.imageUrl, width: 56, height: 56, fit: BoxFit.cover),
+                        leading: Image.network(
+                          it.product.imageUrl,
+                          width: 56,
+                          height: 56,
+                          fit: BoxFit.cover,
+                        ),
                         title: Text(it.product.name),
-                        subtitle: Text('₹${it.product.price.toStringAsFixed(0)}  x ${it.quantity}'),
+                        subtitle: Text(
+                          '₹${it.product.price.toStringAsFixed(0)}  x ${it.quantity}',
+                        ),
                         trailing: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             IconButton(
                               icon: const Icon(Icons.remove_circle_outline),
-                              onPressed: () => context.read<CartProvider>().removeSingle(it.product.id),
+                              onPressed: () => context
+                                  .read<CartProvider>()
+                                  .removeSingle(it.product.id),
                             ),
                             IconButton(
                               icon: const Icon(Icons.delete_outline),
-                              onPressed: () => context.read<CartProvider>().removeItem(it.product.id),
+                              onPressed: () => context
+                                  .read<CartProvider>()
+                                  .removeItem(it.product.id),
                             ),
                           ],
                         ),
@@ -47,11 +58,25 @@ class CartScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     children: [
-                      Text('Total: ₹${cart.totalAmount.toStringAsFixed(0)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text(
+                        'Total: ₹${cart.totalAmount.toStringAsFixed(0)}',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       const SizedBox(height: 10),
                       ElevatedButton(
-                        style: ElevatedButton.styleFrom(backgroundColor: Colors.deepOrange, minimumSize: const Size.fromHeight(44)),
-                        onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckoutScreen())),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.deepOrange,
+                          minimumSize: const Size.fromHeight(44),
+                        ),
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const CheckoutScreen(),
+                          ),
+                        ),
                         child: const Text('Proceed to Checkout'),
                       ),
                     ],
@@ -62,4 +87,3 @@ class CartScreen extends StatelessWidget {
     );
   }
 }
-// TODO Implement this library.

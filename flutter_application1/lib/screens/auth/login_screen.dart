@@ -15,9 +15,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _login() async {
     setState(() => _loading = true);
-    await Future.delayed(const Duration(milliseconds: 600)); // simulate auth
+    await Future.delayed(const Duration(milliseconds: 600));
     setState(() => _loading = false);
-    // For now, always succeed
+    
     if (mounted) Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const HomeScreen()));
   }
 

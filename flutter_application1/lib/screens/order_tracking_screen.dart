@@ -17,7 +17,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   @override
   void initState() {
     super.initState();
-    // simulate progress updates
+    
     Timer.periodic(const Duration(seconds: 2), (timer) {
       if (!mounted) { timer.cancel(); return; }
       setState(() {
@@ -47,7 +47,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             const SizedBox(height: 12),
             Text('Status: $_status', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
             const SizedBox(height: 18),
-            // Placeholder map box
+            
             Container(
               height: 240,
               width: double.infinity,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/cart_provider.dart';
 import 'screens/auth/login_screen.dart';
-import 'screens/home_screen.dart'; // Ensure this file exists and contains a HomeScreen class
+import 'screens/home_screen.dart'; 
 import 'screens/cart_screen.dart';
 import 'screens/admin_dashboard.dart';
 
